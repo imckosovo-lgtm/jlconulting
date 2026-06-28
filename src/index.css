@@ -1,0 +1,224 @@
+@import 'tailwindcss';
+
+/*
+ * Custom Styling und Premium-Effekte für L.J. Consulting
+ * Basierend auf dem edlen Obsidian-Schwarz und dem warmen Gold des Firmenlogos.
+ *
+ * Design tokens are defined both here (for legacy CSS) and exposed to Tailwind
+ * via the @theme block below, so you can write `bg-gold` instead of
+ * `bg-[#C5A880]`.
+ */
+
+:root {
+  --color-gold-light: #e5c99f;
+  --color-gold: #c5a880;
+  --color-gold-dark: #8e744a;
+  --color-gold-deep: #4e3e26;
+  --color-dark-obsidian: #0d0c0b;
+  --color-dark-slate: #161412;
+  --color-dark-gray: #242220;
+  --color-light-bg: #faf9f6;
+  --color-light-card: #ffffff;
+
+  /* Per-preference font size applied via [data-font-size] on <html>. */
+  --base-font-size: 16px;
+}
+
+@theme {
+  --color-gold-light: #e5c99f;
+  --color-gold: #c5a880;
+  --color-gold-dark: #8e744a;
+  --color-gold-deep: #4e3e26;
+  --color-obsidian: #0d0c0b;
+  --color-slate: #161412;
+  --color-ink: #242220;
+  --color-bg: #faf9f6;
+  --color-card: #ffffff;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-dyslexic: 'OpenDyslexic', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* OpenDyslexic is loaded from Google Fonts in index.html.
+ * CSS switches to it only when <html data-dyslexic="on">. */
+html[data-dyslexic='on'] body {
+  font-family: var(--font-dyslexic);
+  letter-spacing: 0.04em;
+  word-spacing: 0.05em;
+}
+
+html[data-font-size='large'] {
+  --base-font-size: 17px;
+}
+html[data-font-size='xlarge'] {
+  --base-font-size: 19px;
+}
+
+html[data-contrast='high'] {
+  filter: contrast(1.25) brightness(1.05);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--base-font-size);
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+/* Respect users who explicitly asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Goldene Schimmer-Effekte */
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(142, 116, 74, 0.1) 0%,
+    rgba(197, 168, 128, 0.4) 50%,
+    rgba(142, 116, 74, 0.1) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 4s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Glassmorphic Card Styling */
+.glass-premium {
+  background: rgba(22, 20, 18, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 168, 128, 0.18);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 168, 128, 0.15);
+  box-shadow: 0 10px 30px rgba(142, 116, 74, 0.05);
+}
+
+/* Custom Gold Gradient */
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #e5c99f 0%, #c5a880 50%, #8e744a 100%);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #ffebd1 0%, #c5a880 40%, #8e744a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border {
+  border-color: rgba(197, 168, 128, 0.3);
+}
+
+.gold-border-hover:hover {
+  border-color: rgba(197, 168, 128, 0.8);
+  box-shadow: 0 0 15px rgba(197, 168, 128, 0.25);
+}
+
+/* Animationsklassen für Scroll-Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom 3D Tilt Simulation für Karten */
+.tilt-card {
+  transition:
+    transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.3s ease;
+}
+
+.tilt-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(142, 116, 74, 0.12);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Hide scrollbars for specific containers like quick-action pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Focus ring — keyboard-only, not on mouse. */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip-link — first focusable element, only visible on focus. */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--color-gold);
+  color: var(--color-obsidian);
+  font-weight: 700;
+  border-radius: 6px;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 8px;
+}

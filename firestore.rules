@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. catch-all rule: Default-Deny-Verschluss für maximale Sicherheit
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Sicherheitsprimitive zur Verhinderung von ID-Poisoning & Denial-of-Wallet
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    
+    function incoming() { 
+      return request.resource.data; 
+    }
+
+    // 3. Strikte Validierungsregel für das Kontaktformular
+    function isValidAnfrage(data) {
+      return data.keys().hasAll(['name', 'email', 'message', 'createdAt'])
+        && data.keys().size() <= 5 // name, email, message, createdAt, optional: phone
+        && data.name is string 
+        && data.name.size() >= 2 
+        && data.name.size() <= 150
+        && data.email is string 
+        && data.email.size() >= 4 
+        && data.email.size() <= 200
+        // Einfache Format-Verifizierung im Schema-Rahmen
+        && data.email.matches('^[^@]+@[^@]+\\.[^@]+$')
+        && data.message is string 
+        && data.message.size() >= 5 
+        && data.message.size() <= 5000
+        // Zeitliche Integrität: Keine gefälschten Client-Timestamps zulassen
+        && data.createdAt == request.time
+        // Optionale Telefonnummer validieren, falls beigefügt
+        && (!data.keys().hasAny(['phone']) || (data.phone is string && data.phone.size() <= 50));
+    }
+
+    // 4. Absicherung der "anfragen" Collection
+    match /anfragen/{anfrageId} {
+      // Nur Schreiben ohne vorherige Anmeldung erlaubt - mit präziser Schema-Verifizierung
+      allow create: if isValidId(anfrageId) && isValidAnfrage(incoming());
+      
+      // Keinerlei Auslesung, Änderung oder Löschung über Client-SDKs möglich (PII-Abschirmung)
+      allow read, update, delete: if false;
+    }
+  }
+}
