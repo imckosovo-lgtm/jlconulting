@@ -34,14 +34,13 @@ export function Footer({ lang, t, onOpenImpressum, onOpenPrivacy }: FooterProps)
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 border border-gold/60 flex items-center justify-center p-1 bg-black">
-                <div className="w-full h-full border-l border-b border-gold flex items-end justify-start relative text-[11px] text-gold font-bold pb-0.5 pl-0.5">
-                  L
-                </div>
-              </div>
-              <span className="font-serif text-lg tracking-wider text-white">L.J. CONSULTING</span>
-            </div>
+            <img
+              src="/logo.svg"
+              alt="L.J. Consulting"
+              className="h-8 w-auto"
+              width={120}
+              height={44}
+            />
             <p className="text-xs text-gray-400 leading-relaxed max-w-sm">
               {lang === 'de'
                 ? 'Exklusive Unternehmensberatung, steuerliche Neuordnung, biologische Kraftstoffoptimierung (AdGreen®) und internationale Markt-Ausdehnung.'
