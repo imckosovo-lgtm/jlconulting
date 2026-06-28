@@ -5,6 +5,7 @@ import { useChatbot } from './hooks/useChatbot';
 
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { LogoBanner } from './components/LogoBanner';
 import { Mission } from './components/Mission';
 import { Markets } from './components/Markets';
 import { Services } from './components/Services';
@@ -65,6 +66,7 @@ export default function App() {
       />
 
       <main id="main">
+        <LogoBanner />
         <Hero
           lang={lang}
           t={{

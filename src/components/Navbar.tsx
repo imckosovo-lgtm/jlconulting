@@ -54,22 +54,14 @@ export function Navbar({ lang, onLangChange, t }: NavbarProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <a href="#home" className="flex items-center gap-3 group transition" aria-label="L.J. Consulting – Startseite">
-              <div className="w-10 h-10 border border-gold/75 flex items-center justify-center relative p-1.5 transition-transform duration-500 group-hover:rotate-6 bg-obsidian">
-                <div className="w-full h-full border-l-2 border-b-2 border-gold flex items-end justify-start relative">
-                  <span className="text-gold font-sans font-bold text-lg select-none leading-none pl-0.5 pb-0.5">L</span>
-                  <div className="absolute right-0.5 bottom-0.5 w-1 text-right text-gold font-bold text-sm select-none">J</div>
-                  <div className="absolute top-0 right-0 w-3 h-0.5 bg-gold transform rotate-45 origin-top-right"></div>
-                  <div className="absolute right-0 bottom-1 w-3 h-0.5 bg-gold transform -rotate-45 origin-bottom-right"></div>
-                </div>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-xl sm:text-2xl font-bold tracking-wider text-white group-hover:text-gold-light transition duration-200">
-                  L.J. CONSULTING
-                </span>
-                <span className="text-[9px] uppercase tracking-[0.3em] text-gold select-none -mt-1 font-medium">
-                  {t.brandTagline}
-                </span>
-              </div>
+              <img
+                src="/logo.svg"
+                alt=""
+                aria-hidden="true"
+                className="h-12 w-auto transition-transform duration-500 group-hover:scale-105"
+                width={120}
+                height={44}
+              />
             </a>
 
             <div className="hidden lg:flex items-center gap-1">

@@ -1,7 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" fill="#0D0C0B"/>
-  <rect x="6" y="6" width="52" height="52" fill="none" stroke="#C5A880" stroke-width="1.5"/>
-  <path d="M12 12 L12 52 L52 52" fill="none" stroke="#C5A880" stroke-width="3" stroke-linecap="square"/>
-  <text x="14" y="44" font-family="Georgia, 'Cormorant Garamond', serif" font-weight="700" font-size="22" fill="#C5A880">L</text>
-  <text x="42" y="22" font-family="Georgia, 'Cormorant Garamond', serif" font-weight="700" font-size="14" fill="#C5A880">J</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" role="img" aria-label="L.J. Consulting — Business Developer">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5C99F" />
+      <stop offset="45%" stop-color="#C5A880" />
+      <stop offset="55%" stop-color="#C5A880" />
+      <stop offset="100%" stop-color="#8E744A" />
+    </linearGradient>
+  </defs>
+
+  <!-- ============ MONOGRAM: L . J . ============ -->
+  <g fill="url(#goldGradient)">
+    <!-- L (vertical stem + horizontal foot, sharp 90deg corners) -->
+    <rect x="20" y="30" width="32" height="140" />
+    <rect x="20" y="138" width="80" height="32" />
+    <!-- Dot after L -->
+    <circle cx="120" cy="170" r="9" />
+    <!-- J (top bar + vertical stem + curved bottom hook to the left) -->
+    <rect x="148" y="30" width="32" height="115" />
+    <rect x="148" y="30" width="68" height="32" />
+    <!-- J hook (curved bottom) -->
+    <path d="M 148 130
+             L 180 130
+             L 180 145
+             A 25 25 0 1 1 130 145
+             L 130 130
+             Z" />
+    <!-- Dot after J -->
+    <circle cx="216" cy="170" r="9" />
+  </g>
+
+  <!-- ============ VERTICAL DIVIDER ============ -->
+  <line x1="260" y1="30" x2="260" y2="170" stroke="#C5A880" stroke-width="2" />
+
+  <!-- ============ TEXT BLOCK ============ -->
+  <g fill="#C5A880" font-family="'Cormorant Garamond', Georgia, serif" text-anchor="middle">
+    <!-- CONSULTING (large, serif, bold, all caps, wide tracking) -->
+    <text x="430" y="105"
+          font-size="56"
+          font-weight="700"
+          letter-spacing="6"
+          font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif">
+      CONSULTING
+    </text>
+
+    <!-- Bottom row: line — BUSINESS DEVELOPER — line, centered -->
+    <line x1="285" y1="140" x2="345" y2="140" stroke="#C5A880" stroke-width="1.5" />
+    <text x="430" y="146"
+          font-size="14"
+          font-weight="500"
+          letter-spacing="4"
+          fill="#C5A880">
+      BUSINESS DEVELOPER
+    </text>
+    <line x1="515" y1="140" x2="575" y2="140" stroke="#C5A880" stroke-width="1.5" />
+  </g>
 </svg>
